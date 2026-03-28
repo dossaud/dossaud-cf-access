@@ -1,0 +1,145 @@
+<!--
+  ┌─────────────────────────────────────────────────────────────────┐
+  │  DosSaud Lab — Access Custom Block Page                        │
+  │                                                                │
+  │  Usage: Paste this entire HTML into Cloudflare One:             │
+  │    Reusable components > Custom Pages > Access Custom Pages    │
+  │    > Add a page template > Identity failure / Non-identity     │
+  │                                                                │
+  │  This is a SELF-CONTAINED page (inline CSS, inline SVG).       │
+  │  No external resources — Cloudflare hosts it directly.         │
+  └─────────────────────────────────────────────────────────────────┘
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Access Denied - DosSaud Lab</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    :root{
+      --bg:#0A0E17;--surface:#111827;--border:#1E293B;
+      --text:#E8ECF0;--muted:#7A8BA0;--faint:#4A5568;
+      --accent:#00F0FF;--danger:#FF4D6A;
+    }
+    body{
+      background:var(--bg);color:var(--text);
+      font-family:'Inter',system-ui,sans-serif;
+      min-height:100vh;display:flex;flex-direction:column;
+      align-items:center;justify-content:center;padding:24px;
+      position:relative;overflow:hidden;
+    }
+    body::before{
+      content:'';position:fixed;inset:0;
+      background-image:
+        linear-gradient(rgba(0,240,255,.02) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(0,240,255,.02) 1px,transparent 1px);
+      background-size:60px 60px;pointer-events:none;
+    }
+    .c{position:relative;z-index:1;max-width:480px;width:100%;text-align:center}
+    .logo{width:72px;height:72px;margin:0 auto 28px;filter:drop-shadow(0 0 16px rgba(0,240,255,.15))}
+    .badge{
+      display:inline-flex;align-items:center;gap:8px;
+      background:rgba(255,77,106,.08);border:1px solid rgba(255,77,106,.2);
+      border-radius:100px;padding:8px 20px;margin-bottom:24px;
+      font-size:13px;font-weight:500;color:var(--danger);letter-spacing:.5px;
+    }
+    .badge::before{
+      content:'';width:8px;height:8px;border-radius:50%;
+      background:var(--danger);animation:p 2s ease-in-out infinite;
+    }
+    @keyframes p{0%,100%{opacity:1}50%{opacity:.4}}
+    h1{font-size:26px;font-weight:700;margin-bottom:10px;color:#fff}
+    .sub{font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:32px}
+    .card{
+      background:var(--surface);border:1px solid var(--border);
+      border-radius:12px;padding:20px;margin-bottom:24px;text-align:left;
+    }
+    .row{display:flex;justify-content:space-between;align-items:center;padding:8px 0}
+    .row:not(:last-child){border-bottom:1px solid rgba(30,41,59,.6)}
+    .lbl{font-size:12px;color:var(--faint)}
+    .val{font-size:12px;color:var(--muted);font-family:'SF Mono','Fira Code',monospace}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      width:100%;max-width:300px;padding:12px 24px;
+      background:transparent;border:1px solid var(--accent);border-radius:8px;
+      color:var(--accent);font-family:inherit;font-size:14px;font-weight:500;
+      cursor:pointer;transition:all .2s;text-decoration:none;
+    }
+    .btn:hover{background:rgba(0,240,255,.08);box-shadow:0 0 20px rgba(0,240,255,.1)}
+    .link{
+      display:block;margin-top:12px;color:var(--faint);
+      font-size:13px;text-decoration:none;
+    }
+    .link:hover{color:var(--muted)}
+    .ft{
+      margin-top:36px;display:flex;align-items:center;gap:6px;
+      font-size:11px;color:var(--faint);
+    }
+    .ft svg{width:13px;height:13px;opacity:.5}
+    @media(max-width:480px){h1{font-size:22px}.card{padding:14px}}
+  </style>
+</head>
+<body>
+  <div class="c">
+    <!-- Inline SVG logo — no external dependencies -->
+    <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <defs>
+        <linearGradient id="sg" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#00F0FF" stop-opacity=".9"/>
+          <stop offset="100%" stop-color="#0A6E78" stop-opacity=".9"/>
+        </linearGradient>
+        <linearGradient id="ig" x1="50%" y1="0%" x2="50%" y2="100%">
+          <stop offset="0%" stop-color="#00F0FF" stop-opacity=".15"/>
+          <stop offset="100%" stop-color="#0A1A2F" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d="M256 28 L460 120 C460 120 468 300 256 484 C44 300 52 120 52 120Z" fill="#0A1A2F" stroke="url(#sg)" stroke-width="4"/>
+      <path d="M256 52 L436 134 C436 134 443 290 256 460 C69 290 76 134 76 134Z" fill="url(#ig)"/>
+      <g stroke="#00F0FF" stroke-width="1.5" stroke-opacity=".3" fill="none">
+        <line x1="120" y1="180" x2="200" y2="180"/><line x1="312" y1="180" x2="392" y2="180"/>
+        <line x1="100" y1="260" x2="180" y2="260"/><line x1="332" y1="260" x2="412" y2="260"/>
+        <circle cx="200" cy="180" r="3" fill="#00F0FF" fill-opacity=".5"/>
+        <circle cx="312" cy="180" r="3" fill="#00F0FF" fill-opacity=".5"/>
+        <circle cx="180" cy="260" r="3" fill="#00F0FF" fill-opacity=".5"/>
+        <circle cx="332" cy="260" r="3" fill="#00F0FF" fill-opacity=".5"/>
+      </g>
+      <rect x="216" y="230" width="80" height="64" rx="8" fill="none" stroke="url(#sg)" stroke-width="3.5"/>
+      <path d="M232 230V206C232 186 240 174 256 174C272 174 280 186 280 206V230" fill="none" stroke="url(#sg)" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="256" cy="256" r="8" fill="#00F0FF" fill-opacity=".8"/>
+      <rect x="253" y="256" width="6" height="16" rx="2" fill="#00F0FF" fill-opacity=".8"/>
+      <text x="256" y="390" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" font-size="42" font-weight="700" letter-spacing="6" fill="#E0E0E0">DOSSAUD</text>
+      <text x="256" y="424" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" font-size="22" font-weight="300" letter-spacing="12" fill="#00F0FF" fill-opacity=".8">LAB</text>
+    </svg>
+
+    <div class="badge">ACCESS DENIED</div>
+    <h1>Authentication required</h1>
+    <p class="sub">
+      You do not have permission to access this application.
+      Please sign in with an authorized account.
+    </p>
+
+    <div class="card">
+      <div class="row"><span class="lbl">Policy</span><span class="val">identity-block</span></div>
+      <div class="row"><span class="lbl">Timestamp</span><span class="val" id="ts">---</span></div>
+    </div>
+
+    <a href="javascript:location.reload()" class="btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+      Try again
+    </a>
+    <a href="mailto:admin@dossaud.cc" class="link">Contact administrator</a>
+
+    <div class="ft">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Protected by DosSaud Lab Access
+    </div>
+  </div>
+  <script>
+    document.getElementById('ts').textContent =
+      new Date().toISOString().replace('T',' ').split('.')[0]+' UTC';
+  </script>
+</body>
+</html>

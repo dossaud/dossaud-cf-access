@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DosSaud Lab - Cloudflare Access Pages</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{
+      background:#0A0E17;color:#E0E0E0;
+      font-family:'Inter',system-ui,sans-serif;
+      min-height:100vh;display:flex;flex-direction:column;
+      align-items:center;justify-content:center;padding:40px 20px;
+    }
+    .logo{width:100px;height:100px;margin-bottom:24px;filter:drop-shadow(0 0 20px rgba(0,240,255,.15))}
+    h1{font-size:28px;font-weight:600;margin-bottom:8px;color:#fff}
+    p.sub{color:#7A8BA0;margin-bottom:48px;font-size:15px}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;max-width:900px;width:100%}
+    .card{
+      background:#111827;border:1px solid #1E293B;border-radius:12px;
+      padding:28px 20px;text-align:center;transition:border-color .3s,transform .2s;
+      text-decoration:none;color:inherit;display:block;
+    }
+    .card:hover{border-color:#00F0FF;transform:translateY(-2px)}
+    .card h2{font-size:16px;font-weight:600;margin-bottom:6px;color:#fff}
+    .card p{font-size:13px;color:#7A8BA0;line-height:1.5}
+    .card .tag{
+      display:inline-block;margin-top:12px;padding:4px 10px;
+      border-radius:6px;font-size:11px;font-weight:500;letter-spacing:.5px;
+    }
+    .tag-gw{background:rgba(0,240,255,.08);color:#00F0FF}
+    .tag-access{background:rgba(255,77,106,.08);color:#FF4D6A}
+    .tag-logo{background:rgba(52,211,153,.08);color:#34D399}
+    .footer{margin-top:48px;font-size:12px;color:#4A5568}
+    .footer a{color:#00F0FF;text-decoration:none}
+  </style>
+</head>
+<body>
+  <img src="assets/logo.svg" alt="DosSaud Lab" class="logo">
+  <h1>DosSaud Lab</h1>
+  <p class="sub">Cloudflare Access &amp; Gateway custom pages</p>
+  <div class="cards">
+    <a class="card" href="pages/block.html">
+      <h2>Gateway Block Page</h2>
+      <p>Shown when Gateway blocks traffic via DNS/HTTP policy. Reads cf_* query params.</p>
+      <span class="tag tag-gw">GATEWAY</span>
+    </a>
+    <a class="card" href="pages/access-block.html">
+      <h2>Access Block Page</h2>
+      <p>Custom HTML template for Access identity/non-identity block. Self-contained inline SVG.</p>
+      <span class="tag tag-access">ACCESS</span>
+    </a>
+    <a class="card" href="assets/logo.svg">
+      <h2>SVG Logo</h2>
+      <p>Shield-themed brand logo. Use as login page logo or Gateway block page logo.</p>
+      <span class="tag tag-logo">ASSET</span>
+    </a>
+  </div>
+  <div class="footer">
+    <p>Deploy via GitHub Pages &rarr; <a href="https://github.com">your-username/dossaud-cf-access</a></p>
+  </div>
+</body>
+</html>

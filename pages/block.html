@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Access Denied - DosSaud Lab</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg-primary: #0A0E17;
+      --bg-surface: #111827;
+      --border: #1E293B;
+      --border-accent: #00F0FF;
+      --text-primary: #E8ECF0;
+      --text-secondary: #7A8BA0;
+      --text-muted: #4A5568;
+      --accent: #00F0FF;
+      --accent-dim: rgba(0, 240, 255, 0.08);
+      --danger: #FF4D6A;
+      --danger-dim: rgba(255, 77, 106, 0.08);
+    }
+    body {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image:
+        linear-gradient(rgba(0, 240, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.02) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      top: -200px; left: 50%;
+      transform: translateX(-50%);
+      width: 600px; height: 400px;
+      background: radial-gradient(ellipse, rgba(255, 77, 106, 0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 520px;
+      width: 100%;
+      text-align: center;
+    }
+    .logo {
+      width: 80px; height: 80px;
+      margin: 0 auto 32px;
+      filter: drop-shadow(0 0 20px rgba(0, 240, 255, 0.15));
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--danger-dim);
+      border: 1px solid rgba(255, 77, 106, 0.2);
+      border-radius: 100px;
+      padding: 8px 20px;
+      margin-bottom: 28px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--danger);
+      letter-spacing: 0.5px;
+    }
+    .status-badge::before {
+      content: '';
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--danger);
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+      color: #fff;
+    }
+    .subtitle {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 36px;
+      max-width: 420px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .info-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 28px;
+      text-align: left;
+    }
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+    }
+    .info-row:not(:last-child) {
+      border-bottom: 1px solid rgba(30, 41, 59, 0.6);
+    }
+    .info-label {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .info-value {
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+      word-break: break-all;
+      max-width: 60%;
+      text-align: right;
+    }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      max-width: 320px;
+      padding: 14px 28px;
+      background: transparent;
+      border: 1px solid var(--border-accent);
+      border-radius: 8px;
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      letter-spacing: 0.3px;
+    }
+    .btn-primary:hover {
+      background: var(--accent-dim);
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.1);
+    }
+    .btn-secondary {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      padding: 8px;
+      transition: color 0.2s;
+      text-decoration: none;
+    }
+    .btn-secondary:hover { color: var(--text-secondary); }
+    .footer {
+      margin-top: 48px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .footer svg { width: 14px; height: 14px; opacity: 0.5; }
+    .scanline {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.15), transparent);
+      animation: scan 4s linear infinite;
+      pointer-events: none;
+      z-index: 100;
+    }
+    @keyframes scan {
+      0% { top: -2px; }
+      100% { top: 100vh; }
+    }
+    @media (max-width: 480px) {
+      h1 { font-size: 22px; }
+      .subtitle { font-size: 14px; }
+      .info-card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scanline"></div>
+  <div class="container">
+    <!-- Logo: Replace src with your GitHub Pages URL or inline SVG -->
+    <img src="../assets/logo.svg" alt="DosSaud Lab" class="logo" id="logo">
+
+    <div class="status-badge">ACCESS BLOCKED</div>
+
+    <h1>This site is restricted</h1>
+    <p class="subtitle">
+      Your request has been blocked by the DosSaud Lab Gateway.
+      This resource requires authorized access.
+    </p>
+
+    <div class="info-card">
+      <div class="info-row">
+        <span class="info-label">User</span>
+        <span class="info-value" id="cf-user">---</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Source IP</span>
+        <span class="info-value" id="cf-source-ip">---</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Blocked URL</span>
+        <span class="info-value" id="cf-site-uri">---</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Category</span>
+        <span class="info-value" id="cf-category">---</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Rule ID</span>
+        <span class="info-value" id="cf-rule-id">---</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Filter</span>
+        <span class="info-value" id="cf-filter">---</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Timestamp</span>
+        <span class="info-value" id="cf-timestamp">---</span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a href="javascript:history.back()" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        Go back
+      </a>
+      <a id="mailto-link" href="mailto:admin@dossaud.cc" class="btn-secondary">Contact administrator</a>
+    </div>
+
+    <div class="footer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </svg>
+      Protected by DosSaud Lab Gateway
+    </div>
+  </div>
+
+  <script>
+    // ─── Parse Cloudflare Gateway redirect query parameters ───
+    // When Gateway redirects with "Send policy context" enabled, it appends:
+    //   ?cf_user_email=...&cf_source_ip=...&cf_site_uri=...&cf_rule_id=...
+    //   &cf_request_categories=...&cf_filter=...&cf_account_id=...
+    //   &cf_device_id=...&cf_referer=...
+
+    const params = new URLSearchParams(window.location.search);
+
+    function setField(id, paramName, fallback) {
+      const val = params.get(paramName);
+      const el = document.getElementById(id);
+      if (el) el.textContent = val ? decodeURIComponent(val) : fallback || '---';
+    }
+
+    setField('cf-user',      'cf_user_email',        '---');
+    setField('cf-source-ip', 'cf_source_ip',         '---');
+    setField('cf-site-uri',  'cf_site_uri',          '---');
+    setField('cf-category',  'cf_request_categories', '---');
+    setField('cf-rule-id',   'cf_rule_id',           '---');
+    setField('cf-filter',    'cf_filter',            '---');
+
+    document.getElementById('cf-timestamp').textContent =
+      new Date().toISOString().replace('T', ' ').split('.')[0] + ' UTC';
+
+    // Build mailto with diagnostic info
+    const siteUri  = params.get('cf_site_uri')   || '';
+    const ruleId   = params.get('cf_rule_id')    || '';
+    const sourceIp = params.get('cf_source_ip')  || '';
+    const acctId   = params.get('cf_account_id') || '';
+    const deviceId = params.get('cf_device_id')  || '';
+
+    const subject = encodeURIComponent('Gateway Block - Access Request');
+    const body    = encodeURIComponent(
+      `Site URL: ${siteUri}\n` +
+      `Rule ID: ${ruleId}\n` +
+      `Source IP: ${sourceIp}\n` +
+      `Account ID: ${acctId}\n` +
+      `Device ID: ${deviceId}\n` +
+      `Timestamp: ${new Date().toISOString()}\n`
+    );
+    document.getElementById('mailto-link').href =
+      `mailto:admin@dossaud.cc?subject=${subject}&body=${body}`;
+  </script>
+</body>
+</html>
